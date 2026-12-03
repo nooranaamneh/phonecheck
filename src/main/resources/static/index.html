@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhoneCheck | Contact Management</title>
+
+    <link rel="stylesheet" href="/style.css?v=3">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">P</div>
+            <div>
+                <h2>PhoneCheck</h2>
+                <small>CONTACT SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <p class="menu-title">WORKSPACE</p>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active">
+                    <span class="nav-indicator"></span>
+                    Dashboard
+                </a>
+
+                <a href="#add-contact" class="nav-link">
+                    <span class="nav-indicator"></span>
+                    Add New Contact
+                </a>
+
+                <a href="#contacts" class="nav-link">
+                    <span class="nav-indicator"></span>
+                    Contact List
+                </a>
+
+                <a href="#validator" class="nav-link">
+                    <span class="nav-indicator"></span>
+                    Phone Validation
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>PhoneCheck</p>
+            <small>Smart Contact Management</small>
+            <small>Version 1.0</small>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Page Header -->
+        <header class="top-header">
+
+            <div>
+                <p class="page-label">OVERVIEW</p>
+                <h1>Dashboard</h1>
+                <p class="header-description">
+                    Manage and validate your contacts in one place.
+                </p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">A</div>
+
+                <div class="profile-info">
+                    <strong>Administrator</strong>
+                    <small>System User</small>
+                </div>
+            </div>
+
+        </header>
+        <section id="dashboard">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Your contact management statistics</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Total Contacts</p>
+                        <span class="stat-symbol">TC</span>
+                    </div>
+
+                    <h2 id="totalContacts">0</h2>
+                    <small>All saved contacts</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Valid Numbers</p>
+                        <span class="stat-symbol">VN</span>
+                    </div>
+
+                    <h2 id="validContacts">0</h2>
+                    <small>Successfully validated</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Invalid Numbers</p>
+                        <span class="stat-symbol">IN</span>
+                    </div>
+
+                    <h2 id="invalidContacts">0</h2>
+                    <small>Numbers not validated</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Countries</p>
+                        <span class="stat-symbol">CO</span>
+                    </div>
+
+                    <h2 id="totalCountries">0</h2>
+                    <small>Countries represented</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="content-card" id="add-contact">
+
+            <div class="section-header">
+                <div>
+                    <p class="section-label">CONTACT MANAGEMENT</p>
+                    <h2>Add New Contact</h2>
+                    <p>Enter the contact details below to validate and save a number.</p>
+                </div>
+            </div>
+
+            <form id="contactForm">
+
+                <div class="form-group">
+                    <label for="contactName">Full Name</label>
+
+                    <input
+                            type="text"
+                            id="contactName"
+                            placeholder="Enter contact name"
+                            required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number</label>
+
+                    <input
+                            type="tel"
+                            id="phoneNumber"
+                            placeholder="+970599123456"
+                            required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="countryCode">Country Code</label>
+
+                    <input
+                            type="text"
+                            id="countryCode"
+                            placeholder="Automatically detected">
+                </div>
+
+
+                <button type="submit" class="primary-btn">
+                    Validate & Save Contact
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="content-card" id="validator">
+
+            <div class="section-header">
+
+                <div>
+                    <p class="section-label">NUMVERIFY API</p>
+                    <h2>Phone Validation</h2>
+                    <p>Information returned from the phone validation service.</p>
+                </div>
+
+                <span class="status-badge pending" id="validationStatus">
+                    Waiting
+                </span>
+
+            </div>
+
+
+            <div class="result-grid">
+
+                <div class="result-item">
+                    <span>Phone Number</span>
+                    <strong id="resultPhone">---</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Country</span>
+                    <strong id="resultCountry">---</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Carrier</span>
+                    <strong id="resultCarrier">---</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Line Type</span>
+                    <strong id="resultType">---</strong>
+                </div>
+
+            </div>
+
+        </section>
+        <section class="content-card" id="contacts">
+
+            <div class="section-header">
+
+                <div>
+                    <p class="section-label">YOUR CONTACTS</p>
+                    <h2>Contact List</h2>
+                    <p>View, search and manage your saved contacts.</p>
+                </div>
+
+            </div>
+
+
+            <div class="search-box">
+                <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by name or phone number...">
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>CONTACT NAME</th>
+                        <th>PHONE NUMBER</th>
+                        <th>COUNTRY</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                    </thead>
+
+
+                    <tbody id="contactsTable">
+
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            No contacts available yet.
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            PhoneCheck Contact Management System
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/script.js"></script>
+
+</body>
+</html>
